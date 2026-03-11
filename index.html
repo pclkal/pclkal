@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>KPJ Generator</title>
+
+<style>
+body{
+font-family: Arial;
+background:#f2f2f2;
+padding:20px;
+}
+
+.container{
+background:white;
+padding:20px;
+border-radius:10px;
+max-width:600px;
+margin:auto;
+}
+
+input,select,button{
+padding:10px;
+margin:5px;
+width:100%;
+}
+
+textarea{
+width:100%;
+height:250px;
+margin-top:10px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>KPJ Generator</h2>
+
+<input id="kpj" placeholder="Masukkan KPJ contoh: 06KE0249180">
+
+<input id="qty" type="number" value="20">
+
+<select id="mode">
+<option value="up">UP</option>
+<option value="down">DOWN</option>
+</select>
+
+<button onclick="generate()">Generate ANAKAN</button>
+
+<button onclick="filterIndukan()">Filter INDUKAN</button>
+
+<textarea id="result"></textarea>
+
+</div>
+
+<script>
+
+let anakan = []
+
+function parseKPJ(kpj){
+
+kpj = kpj.trim().toUpperCase()
+
+if(kpj.length != 11){
+alert("KPJ harus 11 karakter")
+return null
+}
+
+return {
+prefix: kpj.slice(0,4),
+middle: parseInt(kpj.slice(4,10)),
+last: parseInt(kpj.slice(10))
+}
+
+}
+
+
+function calculateUp(number){
+
+let last1 = number % 10
+let last3 = number % 1000
+let last4 = number % 10000
+
+if([0,1000,2000,3000,4000,5000,6000,7000,8000,9000].includes(last4)) return 6
+if([0,100,200,300,400,600,700,800,900].includes(last3)) return 6
+if(last3 == 500) return 5
+if(last1 == 5) return 7
+
+return 8
+}
+
+
+function calculateDown(number){
+
+let last1 = number % 10
+let last3 = number % 1000
+let last4 = number % 10000
+
+if([999,1999,2999,3999,4999,5999,6999,7999,8999,9999].includes(last4)) return 4
+if([99,199,299,399,599,699,799,899,999].includes(last3)) return 4
+if(last3 == 499) return 5
+if(last1 == 4) return 3
+
+return 2
+}
+
+
+function generate(){
+
+let kpjInput = document.getElementById("kpj").value
+let qty = parseInt(document.getElementById("qty").value)
+let mode = document.getElementById("mode").value
+
+let data = parseKPJ(kpjInput)
+
+if(!data) return
+
+let prefix = data.prefix
+let number = data.middle
+let extra = data.last
+
+anakan = []
+
+for(let i=0;i<qty;i++){
+
+if(mode=="up"){
+number++
+inc = calculateUp(number)
+}else{
+number--
+inc = calculateDown(number)
+}
+
+extra = (extra + inc) % 10
+
+let kpj = prefix + String(number).padStart(6,"0") + extra
+
+anakan.push(kpj)
+
+}
+
+document.getElementById("result").value = anakan.join("\n")
+
+}
+
+
+function filterIndukan(){
+
+let indukan = anakan.filter(k => k[8]=="0" && k[9]=="0")
+
+document.getElementById("result").value = indukan.join("\n")
+
+}
+
+</script>
+
+</body>
+</html>
