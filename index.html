@@ -52,6 +52,8 @@ margin-top:10px;
 
 <button onclick="filterIndukan()">Filter INDUKAN</button>
 
+<button onclick="downloadTXT()">Download .TXT</button>
+
 <textarea id="result"></textarea>
 
 </div>
@@ -126,6 +128,8 @@ anakan = []
 
 for(let i=0;i<qty;i++){
 
+let inc
+
 if(mode=="up"){
 number++
 inc = calculateUp(number)
@@ -152,6 +156,31 @@ function filterIndukan(){
 let indukan = anakan.filter(k => k[8]=="0" && k[9]=="0")
 
 document.getElementById("result").value = indukan.join("\n")
+
+}
+
+
+function downloadTXT(){
+
+let text = document.getElementById("result").value
+
+if(!text){
+alert("Tidak ada data untuk didownload")
+return
+}
+
+let blob = new Blob([text], { type: "text/plain" })
+let link = document.createElement("a")
+
+let now = new Date()
+let filename = "KPJ_" + now.toISOString().slice(0,19).replace(/[:T]/g,"-") + ".txt"
+
+link.href = URL.createObjectURL(blob)
+link.download = filename
+
+link.click()
+
+URL.revokeObjectURL(link.href)
 
 }
 
