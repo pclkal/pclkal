@@ -1,87 +1,401 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KPJ Generator</title>
 
 <style>
-body{
-font-family: Arial;
-background:#f2f2f2;
-padding:20px;
+*{
+box-sizing:border-box;
 }
 
-.container{
-background:white;
-padding:20px;
-border-radius:10px;
-max-width:600px;
+body{
+margin:0;
+font-family: "Segoe UI", Arial, sans-serif;
+background: linear-gradient(135deg, #0f172a, #1e3a8a, #06b6d4);
+min-height:100vh;
+padding:24px;
+color:#1e293b;
+}
+
+.wrapper{
+max-width:950px;
 margin:auto;
 }
 
-input,select,button{
-padding:10px;
-margin:5px;
+.hero{
+text-align:center;
+color:white;
+margin-bottom:22px;
+}
+
+.hero h1{
+margin:0 0 10px;
+font-size:34px;
+font-weight:700;
+letter-spacing:0.3px;
+}
+
+.hero p{
+margin:0 auto;
+max-width:760px;
+font-size:15px;
+line-height:1.6;
+color:rgba(255,255,255,0.9);
+}
+
+.panel{
+background:rgba(255,255,255,0.96);
+backdrop-filter: blur(8px);
+border-radius:22px;
+box-shadow:0 18px 50px rgba(0,0,0,0.25);
+overflow:hidden;
+}
+
+.panel-top{
+padding:24px 24px 10px;
+background:linear-gradient(135deg, rgba(59,130,246,0.08), rgba(6,182,212,0.08));
+border-bottom:1px solid rgba(148,163,184,0.2);
+}
+
+.badge{
+display:inline-block;
+padding:8px 14px;
+border-radius:999px;
+background:#dbeafe;
+color:#1d4ed8;
+font-size:12px;
+font-weight:700;
+margin-bottom:12px;
+}
+
+.panel-top h2{
+margin:0 0 6px;
+font-size:24px;
+color:#0f172a;
+}
+
+.panel-top p{
+margin:0;
+color:#475569;
+font-size:14px;
+line-height:1.6;
+}
+
+.content{
+padding:24px;
+display:grid;
+grid-template-columns:1.05fr 0.95fr;
+gap:22px;
+}
+
+.card{
+background:#ffffff;
+border:1px solid #e2e8f0;
+border-radius:18px;
+padding:18px;
+box-shadow:0 8px 24px rgba(15,23,42,0.05);
+}
+
+.card h3{
+margin:0 0 16px;
+font-size:18px;
+color:#0f172a;
+}
+
+.form-group{
+margin-bottom:14px;
+}
+
+label{
+display:block;
+font-size:13px;
+font-weight:600;
+color:#334155;
+margin-bottom:8px;
+}
+
+input, select, textarea{
 width:100%;
+border:1px solid #cbd5e1;
+border-radius:12px;
+padding:12px 14px;
+font-size:14px;
+outline:none;
+transition:0.2s ease;
+background:#fff;
+}
+
+input:focus, select:focus, textarea:focus{
+border-color:#3b82f6;
+box-shadow:0 0 0 4px rgba(59,130,246,0.12);
+}
+
+.hint{
+font-size:12px;
+color:#64748b;
+margin-top:6px;
+line-height:1.5;
+}
+
+.grid-2{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+}
+
+.button-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:10px;
+}
+
+.button-full{
+grid-column:1 / -1;
+}
+
+button{
+border:none;
+border-radius:12px;
+padding:13px 16px;
+font-size:14px;
+font-weight:700;
+cursor:pointer;
+transition:0.2s ease;
+box-shadow:0 8px 20px rgba(15,23,42,0.08);
+}
+
+button:hover{
+transform:translateY(-1px);
+}
+
+.btn-primary{
+background:linear-gradient(135deg, #2563eb, #06b6d4);
+color:white;
+}
+
+.btn-success{
+background:linear-gradient(135deg, #16a34a, #22c55e);
+color:white;
+}
+
+.btn-warning{
+background:linear-gradient(135deg, #ea580c, #f59e0b);
+color:white;
+}
+
+.stats{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-bottom:16px;
+}
+
+.stat-box{
+border-radius:16px;
+padding:16px;
+color:white;
+box-shadow:0 10px 24px rgba(15,23,42,0.12);
+}
+
+.stat-blue{
+background:linear-gradient(135deg, #2563eb, #38bdf8);
+}
+
+.stat-green{
+background:linear-gradient(135deg, #16a34a, #4ade80);
+}
+
+.stat-label{
+font-size:12px;
+opacity:0.92;
+margin-bottom:6px;
+}
+
+.stat-value{
+font-size:26px;
+font-weight:800;
+line-height:1;
+}
+
+.info-list{
+display:grid;
+gap:10px;
+margin-top:12px;
+}
+
+.info-item{
+padding:12px 14px;
+border-radius:12px;
+background:#f8fafc;
+border:1px solid #e2e8f0;
+font-size:13px;
+color:#334155;
+line-height:1.5;
+}
+
+.info-item strong{
+color:#0f172a;
 }
 
 textarea{
-width:100%;
-height:250px;
-margin-top:10px;
+height:350px;
+resize:vertical;
+font-family:Consolas, monospace;
+line-height:1.45;
+}
+
+.status{
+margin-top:12px;
+padding:12px 14px;
+border-radius:12px;
+background:#eff6ff;
+border:1px solid #bfdbfe;
+color:#1e40af;
+font-size:13px;
+line-height:1.5;
+min-height:46px;
+}
+
+.footer-note{
+margin-top:14px;
+font-size:12px;
+color:#64748b;
+text-align:center;
+}
+
+@media (max-width: 860px){
+.content{
+grid-template-columns:1fr;
+}
+}
+
+@media (max-width: 560px){
+body{
+padding:14px;
+}
+.hero h1{
+font-size:28px;
+}
+.grid-2, .button-grid, .stats{
+grid-template-columns:1fr;
+}
 }
 </style>
-
 </head>
 <body>
 
-<div class="container">
+<div class="wrapper">
 
-<h2>KPJ Generator</h2>
+<div class="hero">
+<h1>KPJ Generator</h1>
+<p>
+Generate KPJ anakan secara cepat, filter data indukan, dan download hasil dalam format TXT.
+Tampilan ini juga menampilkan informasi jumlah hasil, batas maksimal generate, dan status proses.
+</p>
+</div>
 
-<input id="kpj" placeholder="Masukkan KPJ contoh: 06KE0249180">
+<div class="panel">
+<div class="panel-top">
+<h2>Generator KPJ Modern</h2>
+</div>
 
-<input id="qty" type="number" value="20">
+<div class="content">
 
-<select id="mode">
+<div class="card">
+<h3>Input Generator</h3>
+
+<div class="form-group">
+<label for="kpj">KPJ Awal</label>
+<input id="kpj" placeholder="Contoh: 18054267952" oninput="updateLimitInfo()">
+<div class="hint">Format: 4 karakter prefix + 6 digit nomor + 1 digit akhir.</div>
+</div>
+
+<div class="grid-2">
+<div class="form-group">
+<label for="qty">Jumlah Generate</label>
+<input id="qty" type="number" value="20" min="1" oninput="updateLimitInfo()">
+<div class="hint">Masukkan jumlah data yang ingin dibuat.</div>
+</div>
+
+<div class="form-group">
+<label for="mode">Mode</label>
+<select id="mode" onchange="updateLimitInfo()">
 <option value="up">UP</option>
 <option value="down">DOWN</option>
 </select>
+<div class="hint">UP untuk naik, DOWN untuk turun.</div>
+</div>
+</div>
 
-<button onclick="generate()">Generate ANAKAN</button>
+<div class="button-grid">
+<button class="btn-primary" onclick="generate()">Generate ANAKAN</button>
+<button class="btn-success" onclick="filterIndukan()">Filter INDUKAN</button>
+<button class="btn-warning button-full" onclick="downloadTXT()">Download Hasil .TXT</button>
+</div>
 
-<button onclick="filterIndukan()">Filter INDUKAN</button>
+</div>
 
-<button onclick="downloadTXT()">Download .TXT</button>
+<div class="card">
+<h3>Ringkasan & Hasil</h3>
 
-<textarea id="result"></textarea>
+<div class="stats">
+<div class="stat-box stat-blue">
+<div class="stat-label">Total Hasil Saat Ini</div>
+<div class="stat-value" id="totalCount">0</div>
+</div>
+
+<div class="stat-box stat-green">
+<div class="stat-label">Batas Maksimal</div>
+<div class="stat-value" id="maxCount">-</div>
+</div>
+</div>
+
+<div class="form-group">
+<label for="result">Output KPJ</label>
+<textarea id="result" readonly placeholder="Hasil generate akan tampil di sini..."></textarea>
+</div>
+
+<div class="status" id="info">
+Belum ada proses. Masukkan KPJ lalu klik Generate ANAKAN.
+</div>
+
+<div class="footer-note">
+</div>
+</div>
+
+</div>
+</div>
 
 </div>
 
 <script>
-
 let anakan = []
 
 function parseKPJ(kpj){
-
 kpj = kpj.trim().toUpperCase()
 
 if(kpj.length != 11){
-alert("KPJ harus 11 karakter")
+return null
+}
+
+let middleStr = kpj.slice(4,10)
+let lastStr = kpj.slice(10)
+
+if(isNaN(parseInt(middleStr,10)) || isNaN(parseInt(lastStr,10))){
 return null
 }
 
 return {
 prefix: kpj.slice(0,4),
-middle: parseInt(kpj.slice(4,10)),
-last: parseInt(kpj.slice(10))
+middle: parseInt(middleStr,10),
+last: parseInt(lastStr,10)
 }
-
 }
-
 
 function calculateUp(number){
-
 let last1 = number % 10
 let last3 = number % 1000
 let last4 = number % 10000
@@ -94,9 +408,7 @@ if(last1 == 5) return 7
 return 8
 }
 
-
 function calculateDown(number){
-
 let last1 = number % 10
 let last3 = number % 1000
 let last4 = number % 10000
@@ -109,28 +421,71 @@ if(last1 == 4) return 3
 return 2
 }
 
+function updateCards(total, max){
+document.getElementById("totalCount").innerText = total
+document.getElementById("maxCount").innerText = max
+}
+
+function updateLimitInfo(){
+let kpjInput = document.getElementById("kpj").value
+let mode = document.getElementById("mode").value
+let info = document.getElementById("info")
+let data = parseKPJ(kpjInput)
+
+if(!data){
+updateCards(anakan.length, "-")
+info.innerText = "Masukkan KPJ valid 11 karakter untuk melihat batas maksimal generate."
+return
+}
+
+let maxQty = mode === "up" ? (999999 - data.middle) : data.middle
+updateCards(anakan.length, maxQty)
+info.innerText = "Batas maksimal generate untuk mode " + mode.toUpperCase() + " adalah " + maxQty + "."
+}
 
 function generate(){
-
 let kpjInput = document.getElementById("kpj").value
-let qty = parseInt(document.getElementById("qty").value)
+let qty = parseInt(document.getElementById("qty").value,10)
 let mode = document.getElementById("mode").value
+let info = document.getElementById("info")
 
 let data = parseKPJ(kpjInput)
 
-if(!data) return
+if(!data){
+alert("KPJ harus 11 karakter dan format angka valid.")
+return
+}
+
+if(isNaN(qty) || qty <= 0){
+alert("Qty harus lebih dari 0.")
+return
+}
 
 let prefix = data.prefix
 let number = data.middle
 let extra = data.last
 
+let maxQty = mode === "up" ? (999999 - number) : number
+
+if(maxQty <= 0){
+alert("Tidak ada sisa range untuk generate.")
+return
+}
+
+if(qty > maxQty){
+alert("Maksimal generate untuk mode " + mode.toUpperCase() + " adalah " + maxQty)
+return
+}
+
 anakan = []
+let uniqueSet = new Set()
+let attempts = 0
+let maxAttempts = maxQty * 2
 
-for(let i=0;i<qty;i++){
-
+while(anakan.length < qty && attempts < maxAttempts){
 let inc
 
-if(mode=="up"){
+if(mode === "up"){
 number++
 inc = calculateUp(number)
 }else{
@@ -142,30 +497,37 @@ extra = (extra + inc) % 10
 
 let kpj = prefix + String(number).padStart(6,"0") + extra
 
+if(!uniqueSet.has(kpj)){
+uniqueSet.add(kpj)
 anakan.push(kpj)
+}
 
+attempts++
 }
 
 document.getElementById("result").value = anakan.join("\n")
+updateCards(anakan.length, maxQty)
 
+if(anakan.length < qty){
+info.innerText = "Generate selesai, tetapi hasil unik yang didapat hanya " + anakan.length + " dari permintaan " + qty + "."
+}else{
+info.innerText = "Generate berhasil. Total " + anakan.length + " data unik telah dibuat."
 }
-
+}
 
 function filterIndukan(){
+let uniqueIndukan = [...new Set(anakan.filter(k => k[8] == "0" && k[9] == "0"))]
 
-let indukan = anakan.filter(k => k[8]=="0" && k[9]=="0")
-
-document.getElementById("result").value = indukan.join("\n")
-
+document.getElementById("result").value = uniqueIndukan.join("\n")
+document.getElementById("totalCount").innerText = uniqueIndukan.length
+document.getElementById("info").innerText = "Filter indukan selesai. Ditemukan " + uniqueIndukan.length + " data indukan unik."
 }
 
-
 function downloadTXT(){
-
 let text = document.getElementById("result").value
 
 if(!text){
-alert("Tidak ada data untuk didownload")
+alert("Tidak ada data untuk didownload.")
 return
 }
 
@@ -178,12 +540,16 @@ let filename = "KPJ_" + now.toISOString().slice(0,19).replace(/[:T]/g,"-") + ".t
 link.href = URL.createObjectURL(blob)
 link.download = filename
 
+document.body.appendChild(link)
 link.click()
+document.body.removeChild(link)
 
 URL.revokeObjectURL(link.href)
 
+document.getElementById("info").innerText = "Download berhasil diproses: " + filename
 }
 
+updateLimitInfo()
 </script>
 
 </body>
